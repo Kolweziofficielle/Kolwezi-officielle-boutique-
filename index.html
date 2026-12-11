@@ -1,82 +1,135 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kolwezi Officielle Boutique</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: Arial, sans-serif; background: #f5f6fa; color: #222; }
-    header { background: #102b50; color: white; padding: 25px 15px; text-align: center; }
-    header h1 { font-size: 25px; margin-bottom: 8px; }
-    nav { background: white; padding: 15px; text-align: center; }
-    nav a { color: #102b50; text-decoration: none; margin: 8px; font-weight: bold; }
-    .hero { background: #e7edf5; text-align: center; padding: 45px 20px; }
-    .hero h2 { color: #102b50; font-size: 27px; margin-bottom: 15px; }
-    .hero p { margin-bottom: 20px; line-height: 1.6; }
-    button { background: #102b50; color: white; border: none; padding: 12px 18px; border-radius: 5px; cursor: pointer; }
-    .container { max-width: 1100px; margin: auto; padding: 25px 15px; }
-    .section-title { text-align: center; color: #102b50; margin-bottom: 25px; }
-    .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; }
-    .product { background: white; border-radius: 9px; overflow: hidden; text-align: center; padding-bottom: 15px; box-shadow: 0 2px 8px #ddd; }
-    .product img { width: 100%; height: 150px; object-fit: cover; }
-    .product h3 { margin: 12px 5px; }
-    .price { color: #087443; font-weight: bold; margin-bottom: 12px; }
-    .about { background: white; padding: 25px; margin-top: 30px; border-radius: 8px; line-height: 1.7; }
-    footer { background: #102b50; color: white; text-align: center; padding: 25px; margin-top: 30px; line-height: 1.8; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d91b83">
+<title>Kolwezi Market Officielle</title>
+<style>
+:root{--pink:#d91b83;--dark:#a90f62;--soft:#fff0f7;--ink:#29232a;--muted:#756d77;--line:#f0dce7;--blue:#1677e8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}
+.top{background:var(--dark);color:white;text-align:center;padding:9px;font-size:13px}
+header{position:sticky;top:0;background:#fffffff2;border-bottom:1px solid var(--line);z-index:5}
+nav{max-width:1120px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:800;font-size:16px}
+.brand img{width:52px;height:52px;object-fit:contain;border-radius:10px;background:var(--soft)}
+.brand span{color:var(--pink)}.links{display:flex;gap:22px;font-size:14px;font-weight:bold}
+.links a:hover{color:var(--pink)}.cart{border:0;background:var(--pink);color:white;padding:11px 15px;border-radius:30px;font-weight:bold}
+.hero{background:linear-gradient(120deg,#fff0f7,#fff 60%,#ffe0ef);padding:65px 20px}
+.hero-inner{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.eyebrow{color:var(--dark);font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(36px,5vw,58px);line-height:1.05;letter-spacing:-1.5px;margin:14px 0}
+h1 span{color:var(--pink)}.hero p,.intro{color:var(--muted);line-height:1.7;font-size:16px;max-width:620px}
+.primary,.secondary{display:inline-block;padding:12px 17px;border-radius:30px;font-weight:bold;margin:12px 8px 0 0}
+.primary{background:var(--pink);color:white}.secondary{border:1px solid var(--pink);color:var(--dark)}
+.mark{min-height:230px;border-radius:26px;background:linear-gradient(145deg,#ed55a7,#a90f62);display:grid;place-items:center;padding:25px;color:white;text-align:center;box-shadow:0 20px 45px #a90f6230}
+.mark img{max-width:80%;max-height:170px;object-fit:contain;border-radius:14px}
+section{padding:55px 20px}.inner{max-width:1120px;margin:auto}
+.heading{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:24px}
+h2{font-size:clamp(26px,3vw,35px);margin:8px 0}.empty{border:1px dashed #e5a4c5;background:#fff8fb;border-radius:20px;text-align:center;padding:42px 20px}
+.empty .symbol{font-size:34px}.empty h3{margin:12px 0 8px}.empty p{color:var(--muted);line-height:1.6;margin:0}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.product-card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:white}
+.product-card img{width:100%;height:210px;object-fit:cover;background:var(--soft);display:block}
+.product-info{padding:17px}.product-info h3{margin:0 0 8px;font-size:18px}
+.product-info p{color:var(--muted);font-size:14px;line-height:1.55}
+.product-price{color:var(--pink);font-size:21px;font-weight:bold;margin:12px 0}
+.quality{display:grid;gap:8px;margin-top:14px;padding:12px;background:#f8f8fb;border-radius:12px;font-size:14px}
+.quality-line{display:flex;align-items:center;gap:9px;color:#5f5962}
+.quality-dot{width:13px;height:13px;border:1.8px solid #a9a4ad;border-radius:50%;display:inline-block;flex:0 0 13px}
+.quality-line.selected{font-weight:bold;color:#25212a}
+.quality-line.selected .quality-dot{background:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 2px white}
+.notice{margin-top:22px;background:var(--soft);padding:20px;border-radius:16px;color:#71304f;line-height:1.65}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.card{border:1px solid var(--line);border-radius:17px;padding:20px}.card b{color:var(--pink);font-size:23px}.card h3{margin:10px 0 7px}.card p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
+footer{background:#241923;color:white;padding:30px 20px}.foot{max-width:1120px;margin:auto;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.foot p{color:#d8cbd3;font-size:13px}
+.panel{position:fixed;inset:0;background:#0008;z-index:9;display:none;justify-content:flex-end;padding:15px}.panel.open{display:flex}
+.panel-box{background:white;border-radius:20px;padding:22px;width:min(400px,100%);align-self:stretch}
+.panel-head{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:var(--soft);color:var(--dark);border-radius:50%;width:38px;height:38px;font-size:22px}
+@media(max-width:720px){nav{flex-wrap:wrap;padding:10px 13px}.brand img{width:45px;height:45px}.brand{font-size:14px}.links{order:3;width:100%;justify-content:center;padding-top:7px}.hero{padding:42px 18px}.hero-inner{grid-template-columns:1fr}.mark{min-height:180px}.mark img{max-height:130px}section{padding:42px 18px}.heading{display:block}.heading p{margin-top:8px}.cards,.product-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <header>
-    <h1>KOLWEZI OFFICIELLE BOUTIQUE</h1>
-    <p>Votre boutique en ligne</p>
-  </header>
-  <nav>
-    <a href="#accueil">Accueil</a>
-    <a href="#produits">Produits</a>
-    <a href="#apropos">À propos</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <section class="hero" id="accueil">
-    <h2>Bienvenue dans notre boutique</h2>
-    <p>Découvrez nos produits et profitez d'une expérience d'achat simple et agréable.</p>
-    <button onclick="document.getElementById('produits').scrollIntoView()">Découvrir les produits</button>
-  </section>
-  <main class="container" id="produits">
-    <h2 class="section-title">Nos produits</h2>
-    <div class="products">
-      <div class="product">
-        <img src="https://placehold.co/400x300?text=Produit+1" alt="Produit 1">
-        <h3>Produit 1</h3><p class="price">Prix à définir</p>
-        <button onclick="ajouterAuPanier('Produit 1')">Ajouter au panier</button>
-      </div>
-      <div class="product">
-        <img src="https://placehold.co/400x300?text=Produit+2" alt="Produit 2">
-        <h3>Produit 2</h3><p class="price">Prix à définir</p>
-        <button onclick="ajouterAuPanier('Produit 2')">Ajouter au panier</button>
-      </div>
-      <div class="product">
-        <img src="https://placehold.co/400x300?text=Produit+3" alt="Produit 3">
-        <h3>Produit 3</h3><p class="price">Prix à définir</p>
-        <button onclick="ajouterAuPanier('Produit 3')">Ajouter au panier</button>
-      </div>
-    </div>
-    <section class="about" id="apropos">
-      <h2>À propos de notre boutique</h2>
-      <p>Kolwezi Officielle Boutique est une plateforme destinée à présenter des produits et permettre aux clients de découvrir notre catalogue.</p>
-    </section>
-  </main>
-  <footer id="contact">
-    <h3>Kolwezi Officielle Boutique</h3>
-    <p>Nous sommes à votre service.</p>
-    <p>Contact : à compléter</p>
-    <p>Kolwezi - RDC</p>
-    <p>© 2026 Tous droits réservés</p>
-  </footer>
-  <script>
-    function ajouterAuPanier(produit) {
-      alert(produit + " a été sélectionné.");
-    }
-  </script>
-</body>
-</html>
+<div class="top">Bienvenue chez Kolwezi Market Officielle</div>
+<header><nav>
+<a class="brand" href="#accueil"><img src="Kolwezi Market Officielle logo.jpg" alt="Logo Kolwezi Market Officielle" onerror="this.style.display='none'"><div>Kolwezi Market <span>Officielle</span></div></a>
+<div class="links"><a href="#accueil">Accueil</a><a href="#catalogue">Produits</a><a href="#apropos">À propos</a></div>
+<button class="cart" id="openCart">Mon panier (0)</button>
+</nav></header>
+<main>
+<div class="hero" id="accueil"><div class="hero-inner">
+<div><div class="eyebrow">Votre boutique en ligne</div><h1>Bienvenue chez <span>Kolwezi Market Officielle</span></h1>
+<p>Découvrez notre boutique en ligne. Parcourez les produits disponibles et retrouvez les informations utiles avant de passer commande.</p>
+<a class="primary" href="#catalogue">Découvrir les produits</a><a class="secondary" href="#apropos">En savoir plus</a></div>
+<div class="mark"><img src="Kolwezi Market Officielle logo.jpg" alt="Logo de la boutique" onerror="this.outerHTML='<strong style=&quot;font-size:27px&quot;>KOLWEZI<br>MARKET<br>OFFICIELLE</strong>'"></div>
+</div></div>
+<section id="catalogue"><div class="inner"><div class="heading"><div><div class="eyebrow">Notre sélection</div><h2>Nos produits</h2></div><p>Chaque article présente son prix et son niveau de qualité.</p></div>
+<div id="productList"></div>
+</div></section>
+<section id="apropos" style="background:#fff8fb"><div class="inner"><div class="eyebrow">À propos</div><h2>Une boutique simple et pratique</h2>
+<p class="intro">Kolwezi Market Officielle vous accueille sur sa boutique en ligne. Notre objectif est de présenter clairement les articles disponibles et de faciliter vos achats.</p>
+<div class="cards"><div class="card"><b>♡</b><h3>Accueil</h3><p>Une présentation claire pour découvrir la boutique facilement.</p></div><div class="card"><b>⌕</b><h3>Catalogue</h3><p>Les articles, photos et prix seront ajoutés au fur et à mesure.</p></div><div class="card"><b>✓</b><h3>Informations claires</h3><p>Les modalités de commande et de paiement seront précisées avant de passer commande.</p></div></div>
+<div class="notice"><strong>Information :</strong> les commandes et les paiements en ligne ne sont pas encore activés. Ils seront mis en place après la configuration d’un système sécurisé de gestion et de vérification des paiements.</div>
+</div></section>
+</main>
+<footer><div class="foot"><div><strong>Kolwezi Market Officielle</strong><p>Merci de votre visite.</p></div><p>© <span id="year"></span> Kolwezi Market Officielle. Tous droits réservés.</p></div></footer>
+<div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Mon panier"><div class="panel-box"><div class="panel-head"><h2 style="font-size:23px">Mon panier</h2><button class="close" id="closeCart" aria-label="Fermer">×</button></div><p style="color:#756d77;line-height:1.6">Aucun produit n’est encore disponible dans le catalogue. Le panier sera activé lorsque les articles seront ajoutés.</p></div></div>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+
+/* GESTION DES PRODUITS
+   Pour ajouter un article, dupliquez un exemple dans la liste ci-dessous.
+   qualite doit être exactement : "excellent", "bonne" ou "passable".
+   Le client voit les trois niveaux, mais ne peut pas modifier votre choix.
+*/
+const produits = [
+  // Exemple à compléter :
+  // { nom: "Nom du produit", prix: "10 $", description: "Description du produit", photo: "photo-produit.jpg", qualite: "excellent" }
+];
+
+const niveauxQualite = [
+  { valeur: "excellent", libelle: "Excellent" },
+  { valeur: "bonne", libelle: "Bonne qualité" },
+  { valeur: "passable", libelle: "Passable" }
+];
+
+const productList = document.getElementById('productList');
+
+function afficherProduits() {
+  if (!produits.length) {
+    productList.innerHTML = '<div class="empty"><div class="symbol">🛍️</div><h3>Le catalogue arrive bientôt</h3><p>Nous préparons l’ajout des produits, des photos, des descriptions, des prix et de leur niveau de qualité.<br>Revenez bientôt découvrir notre sélection.</p></div>';
+    return;
+  }
+
+  productList.innerHTML = '<div class="product-grid">' + produits.map(produit => {
+    const qualiteChoisie = niveauxQualite.some(n => n.valeur === produit.qualite) ? produit.qualite : "";
+    const qualiteHTML = niveauxQualite.map(n => `
+      <div class="quality-line ${qualiteChoisie === n.valeur ? 'selected' : ''}">
+        <span class="quality-dot" aria-hidden="true"></span><span>${n.libelle}</span>
+      </div>`).join('');
+
+    return `
+      <article class="product-card">
+        ${produit.photo ? `<img src="${produit.photo}" alt="${produit.nom}">` : ''}
+        <div class="product-info">
+          <h3>${produit.nom}</h3>
+          ${produit.description ? `<p>${produit.description}</p>` : ''}
+          ${produit.prix ? `<div class="product-price">${produit.prix}</div>` : ''}
+          <div class="quality" aria-label="Niveau de qualité">
+            <strong>Qualité annoncée</strong>
+            ${qualiteHTML}
+          </div>
+        </div>
+      </article>`;
+  }).join('') + '</div>';
+}
+afficherProduits();
+
+const panel=document.getElementById('panel');
+document.getElementById('openCart').addEventListener('click',()=>panel.classList.add('open'));
+document.getElementById('closeCart').addEventListener('click',()=>panel.classList.remove('open'));
+panel.addEventListener('click',e=>{if(e.target===panel)panel.classList.remove('open')});
+</script>
+</body></html>
