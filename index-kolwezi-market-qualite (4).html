@@ -1,134 +1,118 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#d91b83">
-<title>Kolwezi Market Officielle</title>
-<style>
-:root{--pink:#d91b83;--dark:#a90f62;--soft:#fff0f7;--ink:#29232a;--muted:#756d77;--line:#f0dce7;--blue:#1677e8}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
-a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}
-.top{background:var(--dark);color:white;text-align:center;padding:9px;font-size:13px}
-header{position:sticky;top:0;background:#fffffff2;border-bottom:1px solid var(--line);z-index:5}
-nav{max-width:1120px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:18px}
-.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:800;font-size:16px}
-.brand img{width:52px;height:52px;object-fit:contain;border-radius:10px;background:var(--soft)}
-.brand span{color:var(--pink)}.links{display:flex;gap:22px;font-size:14px;font-weight:bold}
-.links a:hover{color:var(--pink)}.cart{border:0;background:var(--pink);color:white;padding:11px 15px;border-radius:30px;font-weight:bold}
-.hero{background:linear-gradient(120deg,#fff0f7,#fff 60%,#ffe0ef);padding:65px 20px}
-.hero-inner{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
-.eyebrow{color:var(--dark);font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
-h1{font-size:clamp(36px,5vw,58px);line-height:1.05;letter-spacing:-1.5px;margin:14px 0}
-h1 span{color:var(--pink)}.hero p,.intro{color:var(--muted);line-height:1.7;font-size:16px;max-width:620px}
-.primary,.secondary{display:inline-block;padding:12px 17px;border-radius:30px;font-weight:bold;margin:12px 8px 0 0}
-.primary{background:var(--pink);color:white}.secondary{border:1px solid var(--pink);color:var(--dark)}
-.mark{min-height:230px;border-radius:26px;background:linear-gradient(145deg,#ed55a7,#a90f62);display:grid;place-items:center;padding:25px;color:white;text-align:center;box-shadow:0 20px 45px #a90f6230}
-.mark img{max-width:80%;max-height:170px;object-fit:contain;border-radius:14px}
-section{padding:55px 20px}.inner{max-width:1120px;margin:auto}
-.heading{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:24px}
-h2{font-size:clamp(26px,3vw,35px);margin:8px 0}.empty{border:1px dashed #e5a4c5;background:#fff8fb;border-radius:20px;text-align:center;padding:42px 20px}
-.empty .symbol{font-size:34px}.empty h3{margin:12px 0 8px}.empty p{color:var(--muted);line-height:1.6;margin:0}
-.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.product-card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:white}
-.product-card img{width:100%;height:210px;object-fit:cover;background:var(--soft);display:block}
-.product-info{padding:17px}.product-info h3{margin:0 0 8px;font-size:18px}
-.product-info p{color:var(--muted);font-size:14px;line-height:1.55}
-.product-price{color:var(--pink);font-size:21px;font-weight:bold;margin:12px 0}
-.quality{display:grid;gap:8px;margin-top:14px;padding:12px;background:#f8f8fb;border-radius:12px;font-size:14px}
-.quality-line{display:flex;align-items:center;gap:9px;color:#5f5962}
-.quality-dot{width:13px;height:13px;border:1.8px solid #a9a4ad;border-radius:50%;display:inline-block;flex:0 0 13px}
-.quality-line.selected{font-weight:bold;color:#25212a}
-.quality-line.selected .quality-dot{background:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 2px white}
-.notice{margin-top:22px;background:var(--soft);padding:20px;border-radius:16px;color:#71304f;line-height:1.65}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
-.card{border:1px solid var(--line);border-radius:17px;padding:20px}.card b{color:var(--pink);font-size:23px}.card h3{margin:10px 0 7px}.card p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
-footer{background:#241923;color:white;padding:30px 20px}.foot{max-width:1120px;margin:auto;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.foot p{color:#d8cbd3;font-size:13px}
-.panel{position:fixed;inset:0;background:#0008;z-index:9;display:none;justify-content:flex-end;padding:15px}.panel.open{display:flex}
-.panel-box{background:white;border-radius:20px;padding:22px;width:min(400px,100%);align-self:stretch}
-.panel-head{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:var(--soft);color:var(--dark);border-radius:50%;width:38px;height:38px;font-size:22px}
-@media(max-width:720px){nav{flex-wrap:wrap;padding:10px 13px}.brand img{width:45px;height:45px}.brand{font-size:14px}.links{order:3;width:100%;justify-content:center;padding-top:7px}.hero{padding:42px 18px}.hero-inner{grid-template-columns:1fr}.mark{min-height:180px}.mark img{max-height:130px}section{padding:42px 18px}.heading{display:block}.heading p{margin-top:8px}.cards,.product-grid{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<div class="top">Bienvenue chez Kolwezi Market Officielle</div>
-<header><nav>
-<a class="brand" href="#accueil"><img src="Kolwezi Market Officielle logo.jpg" alt="Logo Kolwezi Market Officielle" onerror="this.style.display='none'"><div>Kolwezi Market <span>Officielle</span></div></a>
-<div class="links"><a href="#accueil">Accueil</a><a href="#catalogue">Produits</a><a href="#apropos">À propos</a></div>
-<button class="cart" id="openCart">Mon panier (0)</button>
-</nav></header>
-<main>
-<div class="hero" id="accueil"><div class="hero-inner">
-<div><div class="eyebrow">Votre boutique en ligne</div><h1>Bienvenue chez <span>Kolwezi Market Officielle</span></h1>
-<p>Découvrez notre boutique en ligne. Parcourez les produits disponibles et retrouvez les informations utiles avant de passer commande.</p>
-<a class="primary" href="#catalogue">Découvrir les produits</a><a class="secondary" href="#apropos">En savoir plus</a></div>
-<div class="mark"><img src="Kolwezi Market Officielle logo.jpg" alt="Logo de la boutique" onerror="this.outerHTML='<strong style=&quot;font-size:27px&quot;>KOLWEZI<br>MARKET<br>OFFICIELLE</strong>'"></div>
-</div></div>
-<section id="catalogue"><div class="inner"><div class="heading"><div><div class="eyebrow">Notre sélection</div><h2>Nos produits</h2></div><p>Chaque article présente son prix et son niveau de qualité.</p></div>
-<div id="productList"></div>
-</div></section>
-<section id="apropos" style="background:#fff8fb"><div class="inner"><div class="eyebrow">À propos</div><h2>Une boutique simple et pratique</h2>
-<p class="intro">Kolwezi Market Officielle vous accueille sur sa boutique en ligne. Notre objectif est de présenter clairement les articles disponibles et de faciliter vos achats.</p>
-<div class="cards"><div class="card"><b>♡</b><h3>Accueil</h3><p>Une présentation claire pour découvrir la boutique facilement.</p></div><div class="card"><b>⌕</b><h3>Catalogue</h3><p>Les articles, photos et prix seront ajoutés au fur et à mesure.</p></div><div class="card"><b>✓</b><h3>Informations claires</h3><p>Les modalités de commande et de paiement seront précisées avant de passer commande.</p></div></div>
-<div class="notice"><strong>Information :</strong> les commandes et les paiements en ligne ne sont pas encore activés. Ils seront mis en place après la configuration d’un système sécurisé de gestion et de vérification des paiements.</div>
-</div></section>
-</main>
-<footer><div class="foot"><div><strong>Kolwezi Market Officielle</strong><p>Merci de votre visite.</p></div><p>© <span id="year"></span> Kolwezi Market Officielle. Tous droits réservés.</p></div></footer>
-<div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Mon panier"><div class="panel-box"><div class="panel-head"><h2 style="font-size:23px">Mon panier</h2><button class="close" id="closeCart" aria-label="Fermer">×</button></div><p style="color:#756d77;line-height:1.6">Aucun produit n’est encore disponible dans le catalogue. Le panier sera activé lorsque les articles seront ajoutés.</p></div></div>
-<script>
-document.getElementById('year').textContent=new Date().getFullYear();
 
-/* GESTION DES PRODUITS
-   Pour ajouter un article, dupliquez un exemple dans la liste ci-dessous.
-   qualite doit être exactement : "excellent", "bonne" ou "passable".
-   Le client voit les trois niveaux, mais ne peut pas modifier votre choix.
-*/
-const produits = [
-  // Exemple à compléter :
-  // { nom: "Nom du produit", prix: "10 $", description: "Description du produit", photo: "photo-produit.jpg", qualite: "excellent" }
-];
 
-const niveauxQualite = [
-  { valeur: "excellent", libelle: "Excellent" },
-  { valeur: "bonne", libelle: "Bonne qualité" },
-  { valeur: "passable", libelle: "Passable" }
-];
 
-const productList = document.getElementById('productList');
 
-function afficherProduits() {
-  if (!produits.length) {
-    productList.innerHTML = '<div class="empty"><div class="symbol">🛍️</div><h3>Le catalogue arrive bientôt</h3><p>Nous préparons l’ajout des produits, des photos, des descriptions, des prix et de leur niveau de qualité.<br>Revenez bientôt découvrir notre sélection.</p></div>';
-    return;
-  }
 
-  productList.innerHTML = '<div class="product-grid">' + produits.map(produit => {
-    const qualiteChoisie = niveauxQualite.some(n => n.valeur === produit.qualite) ? produit.qualite : "";
-    const qualiteHTML = niveauxQualite.map(n => `
-      <div class="quality-line ${qualiteChoisie === n.valeur ? 'selected' : ''}">
-        <span class="quality-dot" aria-hidden="true"></span><span>${n.libelle}</span>
-      </div>`).join('');
 
-    return `
-      <article class="product-card">
-        ${produit.photo ? `<img src="${produit.photo}" alt="${produit.nom}">` : ''}
-        <div class="product-info">
-          <h3>${produit.nom}</h3>
-          ${produit.description ? `<p>${produit.description}</p>` : ''}
-          ${produit.prix ? `<div class="product-price">${produit.prix}</div>` : ''}
-          <div class="quality" aria-label="Niveau de qualité">
-            <strong>Qualité annoncée</strong>
-            ${qualiteHTML}
-          </div>
-        </div>
-      </article>`;
-  }).join('') + '</div>';
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#d91b83"><meta name="description" content="Kolwezi Market Officielle : commandez en ligne et faites-vous livrer à Kolwezi."><title>Kolwezi Market Officielle</title><style>
+:root{--p:#d91b83;--d:#a90f62;--s:#fff0f7;--ink:#29232a;--mut:#756d77;--line:#f0dce7}*{box-sizing:border-box}body{margin:0;font:16px Arial;color:var(--ink)}button,input,textarea,select{font:inherit}button{cursor:pointer}.top{background:var(--d);color:white;text-align:center;padding:9px}header{position:sticky;top:0;background:#fffe;border-bottom:1px solid var(--line);z-index:2}nav,.inner,.hero-in,footer>div{max-width:1100px;margin:auto;padding:12px 16px}nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.brand{font-weight:bold;margin-right:auto;color:var(--d)}nav a{color:inherit;text-decoration:none}.links{display:flex;gap:16px;font-size:14px}.btn{border:0;border-radius:24px;padding:11px 16px;background:var(--p);color:white;font-weight:bold}.alt{background:white;color:var(--d);border:1px solid var(--p)}.hero{background:linear-gradient(120deg,var(--s),white,#ffe0ef);padding:42px 0}.hero-in{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}.hero h1{font-size:clamp(32px,5vw,52px)}.pink{color:var(--p)}.logo{background:linear-gradient(145deg,#ed55a7,var(--d));border-radius:22px;min-height:170px;display:grid;place-items:center;color:white;padding:20px}.logo img{max-width:90%;max-height:160px;object-fit:contain}section{padding:35px 0}.eyebrow{font-size:12px;color:var(--d);font-weight:bold;letter-spacing:1px;text-transform:uppercase}h2{margin:8px 0 18px}.muted,.status{color:var(--mut);line-height:1.5}.box,.formbox,.product{border:1px solid var(--line);border-radius:15px;padding:16px;margin:12px 0;background:white}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.product{padding:0;overflow:hidden}.product img{width:100%;height:190px;object-fit:cover;background:var(--s)}.pbody{padding:14px}.price{font-size:21px;font-weight:bold;color:var(--p)}.quality{background:#f8f8fb;border-radius:9px;padding:10px;font-size:13px}.q{margin:5px 0}.dot{display:inline-block;width:12px;height:12px;border:1px solid #aaa;border-radius:50%;margin-right:7px;vertical-align:middle}.selected .dot{background:#1677e8;border-color:#1677e8;box-shadow:inset 0 0 0 2px white}input,textarea,select{width:100%;padding:11px;border:1px solid #dfd3dc;border-radius:9px}label{display:block;font-size:13px;font-weight:bold;margin:9px 0 5px}.forms{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hidden{display:none!important}.notice{background:var(--s);padding:14px;border-radius:12px;line-height:1.6}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}.cartline{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}footer{background:#241923;color:white;padding:20px}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{border:1px solid var(--line);border-radius:20px;padding:9px;background:white}.tabs .active{background:var(--p);color:white}@media(max-width:700px){.hero-in{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.forms{grid-template-columns:1fr}.links{width:100%;justify-content:space-around;order:3}}@media(max-width:430px){.grid{grid-template-columns:1fr}}
+</style></head><body><div class="top">Bienvenue chez Kolwezi Market Officielle</div><header><nav><a class="brand" href="#home">Kolwezi Market Officielle</a><div class="links"><a href="#home">Accueil</a><a href="#catalogue">Produits</a><a href="#account">Mon compte</a><a href="#admin">Administration</a></div><button class="btn" id="goCart">Panier (<span id="count">0</span>)</button></nav></header>
+<main><section class="hero" id="home"><div class="hero-in"><div><div class="eyebrow">Votre boutique en ligne</div><h1>Bienvenue chez <span class="pink">Kolwezi Market Officielle</span></h1><p class="muted">Commandez vos articles en ligne et faites-vous livrer à votre adresse à Kolwezi.</p><a class="btn" href="#catalogue">Voir les produits</a></div><div class="logo"><img src="kolwezi-market-officielle-logo.jpg" alt="Logo" onerror="this.outerHTML='<b>KOLWEZI MARKET OFFICIELLE</b>'"></div></div></section>
+<section id="catalogue"><div class="inner"><div class="eyebrow">Catalogue</div><h2>Nos produits</h2><input id="search" placeholder="Rechercher un produit…"><div id="products" class="grid">Chargement…</div><div class="notice">Vous ne trouvez pas un article ? Faites-nous découvrir le produit que vous recherchez. <b class="pink">Envoyez-nous sa photo.</b> Nous vérifierons sa disponibilité et vous répondrons.</div><form id="request" class="formbox"><h3>Demander un produit</h3><label>Nom du produit</label><input name="product_name" required><label>Précisions</label><textarea name="description"></textarea><label>Photo (facultatif)</label><input name="photo" type="file" accept="image/jpeg,image/png,image/webp"><button class="btn">Envoyer la demande</button><p id="requestMsg" class="status"></p></form></div></section>
+<section id="account" style="background:#fff8fb"><div class="inner"><div class="eyebrow">Espace client</div><h2>Mon compte</h2><div id="authMsg" class="notice">Connexion…</div><div id="authForms" class="forms"><form id="signup" class="formbox"><h3>Créer un compte</h3><label>Nom complet</label><input name="name" required><label>Téléphone</label><input name="phone" required><label>E-mail</label><input name="email" type="email" required><label>Mot de passe</label><input name="password" type="password" minlength="6" required><button class="btn">Créer mon compte</button></form><form id="login" class="formbox"><h3>Connexion</h3><label>E-mail</label><input name="email" type="email" required><label>Mot de passe</label><input name="password" type="password" required><button class="btn">Me connecter</button></form></div><div id="signed" class="box hidden"><p id="who"></p><button class="btn alt" id="history">Mes commandes</button> <button class="btn" id="logout">Déconnexion</button><div id="historyList"></div></div></div></section>
+<section id="checkout"><div class="inner"><div class="eyebrow">Commande</div><h2>Mon panier</h2><div id="cart" class="box">Votre panier est vide.</div><form id="order" class="formbox hidden"><h3>Livraison à domicile à Kolwezi</h3><label>Nom complet</label><input name="customer_name" required><label>Téléphone</label><input name="phone" required><label>Adresse complète</label><textarea name="delivery_address" required></textarea><label>Indications pour retrouver la maison</label><textarea name="delivery_instructions"></textarea><button class="btn">Valider la commande</button><p id="orderMsg" class="status"></p></form><div id="pay" class="box hidden"><h3>Paiement Airtel Money</h3><h2 class="pink">+243 991 101 697</h2><p>Après le paiement, envoyez l'heure et la capture de confirmation.</p><form id="payment"><label>Heure du paiement</label><input name="time" type="datetime-local" required><label>Référence de transaction</label><input name="reference"><label>Capture de paiement</label><input name="proof" type="file" accept="image/jpeg,image/png,image/webp" required><button class="btn">Envoyer la preuve</button><p id="payMsg" class="status"></p></form></div></div></section>
+<section id="admin" style="background:#fff8fb"><div class="inner"><div class="eyebrow">Espace réservé</div><h2>Administration</h2><div id="adminMsg" class="notice">Connectez-vous avec votre compte administrateur.</div><div id="adminArea" class="hidden"><div class="tabs"><button class="active" data-tab="productsAdmin">Produits</button><button data-tab="ordersAdmin">Commandes et paiements</button><button data-tab="requestsAdmin">Demandes clients</button></div><div id="productsAdmin"><form id="productForm" class="formbox"><h3>Ajouter / modifier un produit</h3><input type="hidden" name="id"><label>Nom</label><input name="name" required><label>Description</label><textarea name="description"></textarea><div class="forms"><div><label>Prix en FC</label><input name="price" type="number" min="0" step="0.01" required></div><div><label>Qualité</label><select name="quality"><option value="excellent">Excellent</option><option value="bonne">Bonne qualité</option><option value="passable">Passable</option></select></div></div><label>Date de livraison prévue</label><input name="delivery_date" type="date"><label>Photo</label><input name="photo" type="file" accept="image/jpeg,image/png,image/webp"><label><input name="available" type="checkbox" checked style="width:auto"> Disponible</label><button class="btn">Enregistrer</button><p id="productMsg" class="status"></p></form><div id="manageProducts"></div></div><div id="ordersAdmin" class="hidden"></div><div id="requestsAdmin" class="hidden"></div></div></div></section></main><footer><div>Kolwezi Market Officielle · Merci de votre visite.</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const SUPABASE_URL='https://briduztmqnmygwoiinfq.supabase.co';
+const SUPABASE_KEY='sb_publishable_gXv8MdrQyxGsCqEr1YXWuA_GQqdY9xV';
+const PRIVATE_BUCKET='market-files';
+const PRODUCT_BUCKET='market-products';
+const $=s=>document.querySelector(s);
+const fmt=n=>Number(n||0).toLocaleString('fr-FR')+' FC';
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val=f=>Object.fromEntries(new FormData(f).entries());
+let db,user=null,isAdmin=false,products=[],basket=[],currentOrder=null;
+function msg(selector,text){$(selector).textContent=text||''}
+function errText(e){return e?.message||String(e||'Une erreur est survenue.')}
+async function upload(file,folder){
+ if(!file)return null;
+ if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>5*1024*1024)throw Error('Choisissez une image JPG, PNG ou WEBP de 5 Mo maximum.');
+ const clean=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+ const path=`${user.id}/${folder}/${Date.now()}-${clean}`;
+ const bucket=folder==='products'?PRODUCT_BUCKET:PRIVATE_BUCKET;
+ const {error}=await db.storage.from(bucket).upload(path,file,{upsert:false,contentType:file.type});
+ if(error)throw error; return path;
 }
-afficherProduits();
-
-const panel=document.getElementById('panel');
-document.getElementById('openCart').addEventListener('click',()=>panel.classList.add('open'));
-document.getElementById('closeCart').addEventListener('click',()=>panel.classList.remove('open'));
-panel.addEventListener('click',e=>{if(e.target===panel)panel.classList.remove('open')});
-</script>
-</body></html>
+async function productImageUrl(path){
+ if(!path)return '';
+ if(/^https?:\/\//i.test(path))return path;
+ if(path.startsWith('public:'))return db.storage.from(PRODUCT_BUCKET).getPublicUrl(path.slice(7)).data.publicUrl;
+ const {data,error}=await db.storage.from(PRIVATE_BUCKET).createSignedUrl(path,3600);
+ return error?'':data.signedUrl;
+}
+async function privateFileUrl(path){
+ if(!path)return '';
+ const {data,error}=await db.storage.from(PRIVATE_BUCKET).createSignedUrl(path,3600);
+ return error?'':data.signedUrl;
+}
+async function ensureProfile(){
+ if(!user)return;
+ const metadata=user.user_metadata||{};
+ const {error}=await db.from('profiles').upsert({id:user.id,full_name:metadata.full_name||user.email,phone:metadata.phone||null},{onConflict:'id'});
+ if(error)console.warn('Profil:',error.message);
+}
+async function refreshAuth(){
+ const {data:{session}}=await db.auth.getSession(); user=session?.user||null;
+ $('#authForms').classList.toggle('hidden',!!user); $('#signed').classList.toggle('hidden',!user);
+ if(user){
+  await ensureProfile();
+  msg('#who','Connecté : '+(user.user_metadata?.full_name||user.email)); msg('#authMsg','Vous êtes connecté.');
+  const {data,error}=await db.from('user_roles').select('role').eq('user_id',user.id).maybeSingle();
+  isAdmin=!error&&data?.role==='admin'; $('#adminArea').classList.toggle('hidden',!isAdmin);
+  msg('#adminMsg',isAdmin?'Accès administrateur autorisé.':'Espace réservé à l’administrateur.');
+  if(isAdmin)await loadAdminProducts();
+ }else{isAdmin=false;$('#adminArea').classList.add('hidden');msg('#authMsg','Créez un compte ou connectez-vous.');}
+}
+async function loadProducts(){
+ const {data,error}=await db.from('products').select('id,name,description,price,image_url,quality,available,delivery_date,created_at').eq('available',true).order('created_at',{ascending:false});
+ if(error){$('#products').textContent='Impossible de charger les produits : '+errText(error);return;}
+ products=data||[]; await renderProducts(); renderCart();
+}
+async function renderProducts(){
+ const term=($('#search').value||'').trim().toLocaleLowerCase('fr');
+ const list=products.filter(p=>(p.name||'').toLocaleLowerCase('fr').includes(term)||(p.description||'').toLocaleLowerCase('fr').includes(term));
+ if(!list.length){$('#products').innerHTML='<div class="box">Nous préparons votre sélection. Si vous cherchez un article précis, <b class="pink">envoyez-nous sa photo</b> via le formulaire ci-dessous.</div>';return;}
+ const cards=await Promise.all(list.map(async p=>{const img=await productImageUrl(p.image_url);return `<article class="product"><img src="${safe(img)}" alt="${safe(p.name)}" loading="lazy"><div class="pbody"><h3>${safe(p.name)}</h3><p>${safe(p.description)}</p><div class="price">${fmt(p.price)}</div><div class="quality"><b>Qualité annoncée</b>${[['excellent','Excellent'],['bonne','Bonne qualité'],['passable','Passable']].map(([v,l])=>`<div class="q ${p.quality===v?'selected':''}"><i class="dot"></i>${l}</div>`).join('')}</div>${p.delivery_date?`<p class="notice">Livraison prévue : ${safe(p.delivery_date)}</p>`:''}<button class="btn add" data-id="${p.id}">Ajouter au panier</button></div></article>`}));
+ $('#products').innerHTML=cards.join(''); document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{const x=basket.find(i=>i.id===b.dataset.id);x?x.qty++:basket.push({id:b.dataset.id,qty:1});renderCart();});
+}
+function renderCart(){
+ const count=basket.reduce((s,x)=>s+x.qty,0);$('#count').textContent=count;
+ if(!count){$('#cart').textContent='Votre panier est vide.';$('#order').classList.add('hidden');return;}
+ const total=basket.reduce((s,x)=>s+(Number(products.find(p=>p.id===x.id)?.price)||0)*x.qty,0);
+ $('#cart').innerHTML=basket.map(x=>{const p=products.find(y=>y.id===x.id);return `<div class="cartline"><span>${safe(p?.name||'Produit')} × ${x.qty}</span><b>${fmt((p?.price||0)*x.qty)}</b></div>`}).join('')+`<h3>Total : ${fmt(total)}</h3><button class="btn alt" id="clear">Vider le panier</button>`;
+ $('#clear').onclick=()=>{basket=[];renderCart();}; $('#order').classList.toggle('hidden',!user);
+}
+$('#goCart').onclick=()=>$('#checkout').scrollIntoView({behavior:'smooth'});
+$('#search').oninput=renderProducts;
+$('#signup').onsubmit=async e=>{e.preventDefault();const d=val(e.target);msg('#authMsg','Création du compte…');const {data,error}=await db.auth.signUp({email:d.email,password:d.password,options:{data:{full_name:d.name,phone:d.phone}}});if(error){msg('#authMsg',errText(error));return;}if(data.user){user=data.user;await ensureProfile();}msg('#authMsg',data.session?'Compte créé et connecté.':'Compte créé. Si Supabase demande une confirmation, vérifiez votre e-mail puis connectez-vous.');if(data.session)await refreshAuth();};
+$('#login').onsubmit=async e=>{e.preventDefault();const d=val(e.target);msg('#authMsg','Connexion…');const {error}=await db.auth.signInWithPassword({email:d.email,password:d.password});if(error){msg('#authMsg',errText(error));return;}await refreshAuth();};
+$('#logout').onclick=async()=>{await db.auth.signOut();basket=[];currentOrder=null;$('#pay').classList.add('hidden');renderCart();await refreshAuth();};
+$('#history').onclick=async()=>{const {data,error}=await db.from('orders').select('id,total,status,delivery_date,created_at').eq('customer_id',user.id).order('created_at',{ascending:false});$('#historyList').innerHTML=error?safe(errText(error)):(data||[]).map(o=>`<div class="cartline"><span>Commande ${o.id.slice(0,8)} · ${safe(o.status)}${o.delivery_date?' · Livraison : '+safe(o.delivery_date):''}</span><b>${fmt(o.total)}</b></div>`).join('')||'Aucune commande.';};
+$('#order').onsubmit=async e=>{
+ e.preventDefault();if(!user){msg('#orderMsg','Connectez-vous avant de commander.');return;}if(!basket.length)return;
+ const d=val(e.target);const lines=basket.map(x=>({product:products.find(p=>p.id===x.id),qty:x.qty}));if(lines.some(x=>!x.product)){msg('#orderMsg','Un produit de votre panier n’est plus disponible. Actualisez la page.');return;}
+ const total=lines.reduce((s,x)=>s+Number(x.product.price)*x.qty,0);msg('#orderMsg','Enregistrement de la commande…');
+ const {data:o,error}=await db.from('orders').insert({customer_id:user.id,customer_name:d.customer_name,phone:d.phone,delivery_address:d.delivery_address,delivery_instructions:d.delivery_instructions,total,status:'en_attente'}).select().single();
+ if(error){msg('#orderMsg',errText(error));return;}
+ const rows=lines.map(x=>({order_id:o.id,product_id:x.product.id,product_name:x.product.name,quantity:x.qty,unit_price:x.product.price}));
+ const r=await db.from('order_items').insert(rows);if(r.error){msg('#orderMsg','La commande a été créée, mais ses articles n’ont pas été enregistrés. Contactez la boutique avec le numéro '+o.id+'.');return;}
+ currentOrder=o;basket=[];renderCart();$('#pay').classList.remove('hidden');msg('#orderMsg','Commande enregistrée. Effectuez le paiement Airtel Money puis envoyez la preuve.');$('#pay').scrollIntoView({behavior:'smooth'});
+};
+$('#payment').onsubmit=async e=>{e.preventDefault();if(!user||!currentOrder){msg('#payMsg','Aucune commande en attente de paiement.');return;}try{const d=val(e.target);const path=await upload(e.target.elements.proof.files[0],'payments');const {error}=await db.from('payments').insert({order_id:currentOrder.id,method:'Airtel Money',amount:currentOrder.total,payment_time:new Date(d.time).toISOString(),transaction_reference:d.reference||null,proof_url:path,status:'en_attente'});if(error)throw error;msg('#payMsg','Preuve envoyée. La boutique vérifiera votre paiement manuellement.');e.target.reset();currentOrder=null;}catch(x){msg('#payMsg',errText(x));}};
+$('#request').onsubmit=async e=>{e.preventDefault();if(!user){msg('#requestMsg','Connectez-vous pour envoyer une demande.');$('#account').scrollIntoView({behavior:'smooth'});return;}try{const d=val(e.target);const path=await upload(e.target.elements.photo.files[0],'requests');const {error}=await db.from('product_requests').insert({customer_id:user.id,product_name:d.product_name,description:d.description||null,photo_url:path,status:'à vérifier'});if(error)throw error;msg('#requestMsg','Votre demande a été envoyée. La boutique vous répondra après vérification.');e.target.reset();}catch(x){msg('#requestMsg',errText(x));}};
+$('#productForm').onsubmit=async e=>{e.preventDefault();try{const d=val(e.target);const path=await upload(e.target.elements.photo.files[0],'products');const payload={name:d.name,description:d.description||null,price:Number(d.price),quality:d.quality,available:e.target.elements.available.checked,delivery_date:d.delivery_date||null};if(path)payload.image_url='public:'+path;const r=d.id?await db.from('products').update(payload).eq('id',d.id):await db.from('products').insert(payload);if(r.error)throw r.error;msg('#productMsg','Produit enregistré.');e.target.reset();e.target.elements.id.value='';await loadProducts();await loadAdminProducts();}catch(x){msg('#productMsg',errText(x));}};
+async function loadAdminProducts(){if(!isAdmin)return;const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});if(error){$('#manageProducts').textContent=errText(error);return;}$('#manageProducts').innerHTML=(data||[]).map(p=>`<div class="cartline"><span>${safe(p.name)} · ${fmt(p.price)} · ${p.available?'Disponible':'Masqué'}</span><span><button type="button" class="tabs edit" data-id="${p.id}">Modifier</button> <button type="button" class="tabs delete" data-id="${p.id}">Supprimer</button></span></div>`).join('')||'Aucun produit.';document.querySelectorAll('.edit').forEach(b=>b.onclick=()=>{const p=data.find(x=>x.id===b.dataset.id),f=$('#productForm');['id','name','description','price','quality','delivery_date'].forEach(k=>f.elements[k].value=p[k]??'');f.elements.available.checked=!!p.available;$('#admin').scrollIntoView({behavior:'smooth'});});document.querySelectorAll('.delete').forEach(b=>b.onclick=async()=>{if(!confirm('Supprimer ce produit ?'))return;const {error}=await db.from('products').delete().eq('id',b.dataset.id);msg('#productMsg',error?errText(error):'Produit supprimé.');await loadProducts();await loadAdminProducts();});}
+async function loadAdminOrders(){
+ const {data:orders,error}=await db.from('orders').select('*').order('created_at',{ascending:false});if(error){$('#ordersAdmin').textContent=errText(error);return;}if(!orders?.length){$('#ordersAdmin').textContent='Aucune commande.';return;}
+ const ids=orders.map(o=>o.id);const [{data:itemsData,error:ie},{data:pays,error:pe}]=await Promise.all([db.from('order_items').select('*').in('order_id',ids),db.from('payments').select('*').in('order_id',ids)]);if(ie||pe){$('#ordersAdmin').textContent=errText(ie||pe);return;}
+ $('#ordersAdmin').innerHTML=orders.map(o=>`<div class="box"><b>Commande ${o.id.slice(0,8)}</b><p>${safe(o.customer_name)} · ${safe(o.phone)}<br>${safe(o.delivery_address)}<br>${safe(o.delivery_instructions||'')}<br>Total : ${fmt(o.total)}</p><p>${(itemsData||[]).filter(i=>i.order_id===o.id).map(i=>`${safe(i.product_name)} × ${i.quantity}`).join('<br>')}</p><label>Statut de la commande</label><select class="ostatus" data-id="${o.id}">${['en_attente','confirmée','payée','en préparation','livrée','annulée'].map(s=>`<option value="${s}" ${o.status===s?'selected':''}>${s}</option>`).join('')}</select><label>Date de livraison (modifiable par la boutique)</label><div class="row"><input class="odate" type="date" data-id="${o.id}" value="${safe(o.delivery_date||'')}"><button type="button" class="btn saveDate" data-id="${o.id}">Enregistrer la date</button></div>${(pays||[]).filter(p=>p.order_id===o.id).map(p=>`<p>Paiement : ${safe(p.method)} · ${fmt(p.amount)} · ${safe(p.status)}<br>Référence : ${safe(p.transaction_reference||'Non fournie')}<br><button type="button" class="tabs proof" data-path="${safe(p.proof_url||'')}">Voir la preuve</button> <button type="button" class="tabs verified" data-id="${p.id}">Marquer vérifié</button></p>`).join('')||'<p>Aucune preuve de paiement reçue.</p>'}</div>`).join('');
+ document.querySelectorAll('.ostatus').forEach(s=>s.onchange=async()=>{const {error}=await db.from('orders').update({status:s.value}).eq('id',s.dataset.id);if(error)alert(errText(error));});
+ document.querySelectorAll('.saveDate').forEach(b=>b.onclick=async()=>{const date=$(`.odate[data-id="${b.dataset.id}"]`).value;const {error}=await db.from('orders').update({delivery_date:date||null}).eq('id',b.dataset.id);alert(error?errText(error):'Date de livraison enregistrée.');});
+ document.querySelectorAll('.verified').forEach(b=>b.onclick=async()=>{const {error}=await db.from('payments').update({status:'vérifié'}).eq('id',b.dataset.id);if(error)alert(errText(error));else await loadAdminOrders();});
+ document.querySelectorAll('.proof').forEach(b=>b.onclick=async()=>{const u=await privateFileUrl(b.dataset.path);if(u)window.open(u,'_blank');else alert('Aucune preuve disponible.');});
+}
+async function loadAdminRequests(){const {data,error}=await db.from('product_requests').select('*').order('created_at',{ascending:false});if(error){$('#requestsAdmin').textContent=errText(error);return;}$('#requestsAdmin').innerHTML=(data||[]).map(r=>`<div class="box"><b>${safe(r.product_name)}</b><p>${safe(r.description||'')}</p><label>Réponse au client</label><input id="reply-${r.id}" value="${safe(r.admin_response||'')}"><button type="button" class="tabs reply" data-id="${r.id}">Enregistrer la réponse</button>${r.photo_url?` <button type="button" class="tabs reqphoto" data-path="${safe(r.photo_url)}">Voir la photo</button>`:''}</div>`).join('')||'Aucune demande.';document.querySelectorAll('.reply').forEach(b=>b.onclick=async()=>{const response=$('#reply-'+b.dataset.id).value;const {error}=await db.from('product_requests').update({admin_response:response,status:'traitée'}).eq('id',b.dataset.id);alert(error?errText(error):'Réponse enregistrée.');});document.querySelectorAll('.reqphoto').forEach(b=>b.onclick=async()=>{const u=await privateFileUrl(b.dataset.path);if(u)window.open(u,'_blank');});}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=async()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['productsAdmin','ordersAdmin','requestsAdmin'].forEach(k=>$('#'+k).classList.toggle('hidden',k!==b.dataset.tab));if(!isAdmin)return;if(b.dataset.tab==='ordersAdmin')await loadAdminOrders();if(b.dataset.tab==='requestsAdmin')await loadAdminRequests();});
+async function start(){if(!window.supabase){msg('#authMsg','Supabase ne se charge pas. Vérifiez votre connexion Internet.');return;}db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);await refreshAuth();await loadProducts();renderCart();db.auth.onAuthStateChange(()=>setTimeout(async()=>{await refreshAuth();await loadProducts();},0));}
+start();
+</script></body></html>
